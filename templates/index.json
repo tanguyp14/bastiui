@@ -68,6 +68,7 @@
     },
     "text_scroller_wjYKzt": {
       "type": "text-scroller",
+      "disabled": true,
       "name": "Texte déroulant",
       "settings": {
         "text": "Texte déroulant",
