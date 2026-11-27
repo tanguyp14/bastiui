@@ -68,7 +68,6 @@
     },
     "text_scroller_wjYKzt": {
       "type": "text-scroller",
-      "disabled": true,
       "name": "Texte déroulant",
       "settings": {
         "text": "Texte déroulant",
@@ -87,8 +86,8 @@
         "direction": "left",
         "pause_on_hover": false,
         "gap": 16,
-        "padding_top": 24,
-        "padding_bottom": 24
+        "padding_top": 12,
+        "padding_bottom": 12
       }
     },
     "collection_list_rDqe6t": {
