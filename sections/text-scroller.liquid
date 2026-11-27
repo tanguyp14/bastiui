@@ -1,0 +1,321 @@
+<script
+  src="{{ 'text-scroller.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{%- liquid
+  assign s = section.settings
+  assign font_family = "'Dwight', sans-serif"
+  assign font_weight = s.font_weight
+
+  if s.font_source == 'picker'
+    assign font = s.font | font_modify: 'weight', s.font_weight
+    if font == blank
+      assign font = s.font
+    endif
+    if s.italic
+      assign font_italic = font | font_modify: 'style', 'italic'
+      if font_italic != blank
+        assign font = font_italic
+      endif
+    endif
+    assign font_family = font.family | append: ', ' | append: font.fallback_families
+    assign font_weight = font.weight
+  endif
+-%}
+
+{%- if s.font_source == 'picker' -%}
+  <style>
+    {{ font | font_face: font_display: 'swap' }}
+  </style>
+{%- endif -%}
+
+<text-scroller
+  class="text-scroller"
+  data-speed="{{ s.speed }}"
+  style="
+    --text-scroller-font-family: {{ font_family }};
+    --text-scroller-font-weight: {{ font_weight }};
+    --text-scroller-font-style: {% if s.italic %}italic{% else %}normal{% endif %};
+    --text-scroller-transform: {% if s.uppercase %}uppercase{% else %}none{% endif %};
+    --text-scroller-size: {{ s.font_size }}px;
+    --text-scroller-size-mobile: {{ s.font_size_mobile }}px;
+    --text-scroller-letter-spacing: {{ s.letter_spacing | divided_by: 100.0 }}em;
+    --text-scroller-gap: {{ s.gap }}px;
+    --text-scroller-color: {{ s.text_color }};
+    --text-scroller-background: {{ s.background_color }};
+    --text-scroller-padding-top: {{ s.padding_top }}px;
+    --text-scroller-padding-bottom: {{ s.padding_bottom }}px;
+    --text-scroller-direction: {% if s.direction == 'right' %}reverse{% else %}normal{% endif %};
+  "
+  {% if s.pause_on_hover %}
+    data-pause-on-hover
+  {% endif %}
+>
+  <div class="text-scroller__track" data-track>
+    <div class="text-scroller__item" data-item>
+      <span class="text-scroller__text">{{ s.text }}</span>
+      {%- if s.separator != blank -%}
+        <span class="text-scroller__separator" aria-hidden="true">{{ s.separator }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</text-scroller>
+
+{% stylesheet %}
+  .text-scroller {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    color: var(--text-scroller-color);
+    background: var(--text-scroller-background);
+    padding-block: var(--text-scroller-padding-top) var(--text-scroller-padding-bottom);
+  }
+
+  .text-scroller__track {
+    display: flex;
+    width: max-content;
+    gap: var(--text-scroller-gap);
+    will-change: transform;
+  }
+
+  .text-scroller__item {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--text-scroller-gap);
+    white-space: nowrap;
+  }
+
+  .text-scroller .text-scroller__item span {
+    font-family: var(--text-scroller-font-family) !important;
+    font-weight: var(--text-scroller-font-weight);
+    font-style: var(--text-scroller-font-style);
+    text-transform: var(--text-scroller-transform);
+    font-size: var(--text-scroller-size-mobile);
+    letter-spacing: var(--text-scroller-letter-spacing);
+    line-height: 1.1;
+    color: inherit;
+  }
+
+  @media screen and (min-width: 750px) {
+    .text-scroller .text-scroller__item span {
+      font-size: var(--text-scroller-size);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .text-scroller[data-ready] .text-scroller__track {
+      animation: text-scroller-loop var(--text-scroller-duration) linear infinite var(--text-scroller-direction);
+    }
+
+    .text-scroller[data-pause-on-hover]:hover .text-scroller__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes text-scroller-loop {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(calc(-1 * var(--text-scroller-step)), 0, 0);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Texte déroulant",
+  "tag": "section",
+  "class": "section-text-scroller",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contenu"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Texte",
+      "default": "Texte déroulant"
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Séparateur",
+      "info": "Affiché après chaque texte (ex : •, —, ✦). Laisser vide pour aucun.",
+      "default": "•"
+    },
+    {
+      "type": "header",
+      "content": "Typographie"
+    },
+    {
+      "type": "select",
+      "id": "font_source",
+      "label": "Police",
+      "options": [
+        { "value": "dwight", "label": "Dwight (police du site)" },
+        { "value": "picker", "label": "Police Shopify (sélecteur ci-dessous)" }
+      ],
+      "default": "dwight"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Police Shopify",
+      "default": "assistant_n4",
+      "visible_if": "{{ section.settings.font_source == 'picker' }}"
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Graisse",
+      "options": [
+        { "value": "100", "label": "Thin (100)" },
+        { "value": "200", "label": "Extra Light (200)" },
+        { "value": "300", "label": "Light (300)" },
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "checkbox",
+      "id": "italic",
+      "label": "Italique",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase",
+      "label": "Tout en majuscules",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Taille (desktop)",
+      "min": 12,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Taille (mobile)",
+      "min": 12,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Espacement des lettres",
+      "min": -10,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Couleurs"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Couleur du texte",
+      "default": "#000000"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Couleur de fond",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Défilement"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Vitesse",
+      "min": 10,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "info": "Pixels par seconde",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "left", "label": "Vers la gauche" },
+        { "value": "right", "label": "Vers la droite" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause au survol",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Espace entre les éléments",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Marges"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Haut",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bas",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Texte déroulant",
+      "category": "Texte"
+    }
+  ]
+}
+{% endschema %}
