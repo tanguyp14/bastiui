@@ -68,10 +68,9 @@
     },
     "text_scroller_wjYKzt": {
       "type": "text-scroller",
-      "disabled": true,
       "name": "Texte déroulant",
       "settings": {
-        "text": "Texte déroulant",
+        "text": "20% de remise dès 50€ d'achat",
         "separator": "•",
         "font_source": "dwight",
         "font": "assistant_n4",
@@ -83,7 +82,7 @@
         "letter_spacing": 2,
         "text_color": "#000000",
         "background_color": "#ffffff",
-        "speed": 60,
+        "speed": 20,
         "direction": "left",
         "pause_on_hover": false,
         "gap": 16,
