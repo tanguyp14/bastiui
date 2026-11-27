@@ -66,6 +66,31 @@
         "padding-block-end": 72
       }
     },
+    "text_scroller_wjYKzt": {
+      "type": "text-scroller",
+      "disabled": true,
+      "name": "Texte déroulant",
+      "settings": {
+        "text": "Texte déroulant",
+        "separator": "•",
+        "font_source": "dwight",
+        "font": "assistant_n4",
+        "font_weight": "400",
+        "italic": false,
+        "uppercase": true,
+        "font_size": 12,
+        "font_size_mobile": 36,
+        "letter_spacing": 2,
+        "text_color": "#000000",
+        "background_color": "#ffffff",
+        "speed": 60,
+        "direction": "left",
+        "pause_on_hover": false,
+        "gap": 16,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
     "collection_list_rDqe6t": {
       "type": "collection-list",
       "blocks": {
@@ -1247,6 +1272,7 @@
   },
   "order": [
     "hero_jVaWmY",
+    "text_scroller_wjYKzt",
     "collection_list_rDqe6t",
     "product_list_fa6P9H",
     "product_list_RHWcEx",
