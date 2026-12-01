@@ -68,6 +68,7 @@
     },
     "text_scroller_wjYKzt": {
       "type": "text-scroller",
+      "disabled": true,
       "name": "Texte déroulant",
       "settings": {
         "text": "20% de remise dès 50€ d'achat",
