@@ -68,10 +68,9 @@
     },
     "text_scroller_wjYKzt": {
       "type": "text-scroller",
-      "disabled": true,
       "name": "Texte déroulant",
       "settings": {
-        "text": "20% de remise dès 50€ d'achat",
+        "text": "Livraison offerte en Shop2shop",
         "separator": "•",
         "font_source": "dwight",
         "font": "assistant_n4",
